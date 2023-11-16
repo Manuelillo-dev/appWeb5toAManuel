@@ -1,0 +1,16 @@
+{%extends 'base.html'%}
+
+{%block title%}
+    MENU PRINCIPAL
+{%endblock%}
+
+{%block content%}
+    <h1>Bienvenido a la tienda en linea</h1>
+    <ul>
+        <li><a href="/productos">PRODUCTOS</a></li>
+        {%if current_user.is_authenticated and current_user.tipo == 'Vendedor'%}
+        <li><a href="/usuarios">USUARIOS</a></li>
+        {%endif%}
+    </ul>
+    <a href="/cerrarSesion">Cerrar Sesion</a>
+{%endblock%}

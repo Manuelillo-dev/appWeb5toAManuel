@@ -1,0 +1,34 @@
+{%extends 'base.html'%}
+
+{%block title%}
+    Registrar Usuario
+{%endblock%}
+
+{%block content%}
+    <h1>Registrando Usuario Nuevo</h1>
+    <form action="/registrarme" method="post">
+        <label for="">Nombre</label>
+        <input type="text" name="nombre" id="" class="form-control">
+        <br>
+        <label for="">Correo Electronico</label>
+        <input type="email" name="correo" id="" class="form-control">
+        <br>
+        <label for="">Contraseña</label>
+        <input type="password" name="contrasena" id="" class="form-control">
+        <br>
+        <label for="">Tipo de Usuario</label>
+        <select name="tipo" id="">
+            
+            
+            <option value="Vendedor">Vendedor</option>
+            <option value="Comprador">Comprador</option>
+            
+        </select>
+
+        <br>
+        <input type="submit" value="Registrarme">
+
+        <a href="/login"> Regresar</a>
+    </form>
+    {{msg}}
+{%endblock%}

@@ -1,0 +1,31 @@
+{%extends 'base.html'%}
+{%block title%}
+    Producto nuevo</title>
+{%endblock%}
+{%block content%}
+    <h1>Registrando un producto nuevo</h1>
+    <form action="/guardarProd" method="post"  enctype="multipart/form-data">
+        <label for="">nombre</label>
+        <input type="text" name="nombreP" id="" class="form-control">
+        <br>
+        <label for="">precio</label>
+        <input type="number" name="precioP" id="" class="form-control">
+        <br>
+        <label for="">descripcion</label>
+        <input type="text" name="descripcionP" id="" class="form-control">
+        <br>
+        <label for="">foto</label>
+        <input type="file" name="foto" id="" class="form-control">
+        <br>
+        selecciona una categoria    
+        <select name="categoria" id="" class="form-control">
+            {%for cat in cats%}
+                <option value="{{cat.idCategoria}}"> {{cat.nombre}}</option>
+            {%endfor%}
+           
+        </select>
+        <br>
+        <input type="submit" value="Guardar Producto">
+    </form>
+    <a href="/productos">regresar</a>
+{%endblock%}

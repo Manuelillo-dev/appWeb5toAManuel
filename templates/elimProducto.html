@@ -1,0 +1,22 @@
+{%extends 'base.html'%}
+    
+    {%block title%}
+        Eliminar Producto
+    {%endblock%}
+
+    {%block content%}
+        <h1>Eliminando Producto </h1>
+            <form action="/eliminarProd/{{prod.idProd}}" method="post" >
+                <label for="">Nombre</label>
+                <input type="text" name="nombreP" id="" value="{{prod.nombre}}" readonly>
+                <br>
+                <label for="">Precio</label>
+                <input type="number" name="precioP" id="" value="{{prod.precio}}" readonly>
+                <br>
+                <label for="">Descripcion</label>
+                <input type="text" name="descripcionP" id="" value="{{prod.descripcion}}" readonly>
+                <br>
+                <input type="submit" value="Eliminar Producto">
+            </form>
+            <a href="/productos">Regresar</a>
+    {%endblock%}

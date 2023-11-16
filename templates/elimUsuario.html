@@ -1,0 +1,22 @@
+{%extends 'base.html'%}
+    
+    {%block title%}
+        Eliminar Usuario
+    {%endblock%}
+
+    {%block content%}
+        <h1>Eliminando Usuario </h1>
+            <form action="/eliminarUser/{{user.idUsuario}}" method="post" >
+                <label for="">Nombre</label>
+                <input type="text" name="nombreU" id="" value="{{user.nombre}}" readonly>
+                <br>
+                <label for="">Correo</label>
+                <input type="text" name="correoU" id="" value="{{user.correo}}" readonly>
+                <br>
+                <label for="">Descripcion</label>
+                <input type="text" name="contrasenaU" id="" value="{{user.contrasena}}" readonly>
+                <br>
+                <input type="submit" value="Eliminar Usuario">
+            </form>
+            <a href="/usuarios">Regresar</a>
+    {%endblock%}

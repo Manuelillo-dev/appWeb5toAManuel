@@ -1,0 +1,9 @@
+{% extends 'bootstrap/base.html'%}
+
+{% block navbar %}
+    {%include 'menu.html' %}
+    
+    <center>
+    <img height="150px" src="{{url_for('static', filename='img/gaming.jpg')}}" alt="aqui va una imagen" class="img-circle">
+    <center>
+{%endblock%}

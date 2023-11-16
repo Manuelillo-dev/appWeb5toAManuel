@@ -1,0 +1,23 @@
+{%extends 'base.html'%}  
+    {%block title%}
+        Actualizar Producto
+    {%endblock%}
+    {%block content%}
+        <h1>Actualizando Producto </h1>
+            <form action="/actualizarProd/{{prod.idProd}}" method="post" >
+                <label for="">Nombre</label>
+                <input type="text" name="nombreP" id="" value="{{prod.nombre}}">
+                <br>
+                <label for="">Precio</label>
+                <input type="number" name="precioP" id="" value="{{prod.precio}}">
+                <br>
+                <label for="">Descripcion</label>
+                <input type="text" name="descripcionP" id="" value="{{prod.descripcion}}">
+                <br>
+                <label for="">Foto</label>
+                <input type="file" name="foto" id="{{prod.foto}}">
+                <br>
+                <input type="submit" value="Actualizar Producto">
+            </form>
+            <a href="/productos">Regresar</a>
+    {%endblock%}

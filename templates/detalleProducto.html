@@ -1,0 +1,22 @@
+{%extends 'base.html'%}
+    
+    {%block title%}
+        {{prod.idProd}}
+    {%endblock%}
+
+    {%block content%}
+        <h1>Detalles del producto: {{prod.nombre}}</h1>
+        <table>
+            <tr>
+                <th>nombre</th>
+                <th>precio</th>
+                <th>descripcion</th>
+            </tr>
+            <tr>
+                <td>{{prod.nombre}}</td>
+                <td>{{prod.precio}}</td>
+                <td>{{prod.descripcion}}</td>
+            </tr>
+        </table>
+        <a href="/productos">Regresar</a>
+    {%endblock%}

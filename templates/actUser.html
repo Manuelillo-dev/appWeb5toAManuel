@@ -1,0 +1,23 @@
+{%extends 'base.html'%}
+    
+    {%block title%}
+        Actualizar Usuario
+    {%endblock%}
+
+
+    {%block content%}
+        <h1>Actualizando Usuario </h1>
+            <form action="/actualizarUser/{{user.idUsuario}}" method="post" >
+                <label for="">Nombre</label>
+                <input type="text" name="nombreU" id="" value="{{user.nombre}}">
+                <br>
+                <label for="">Correo</label>
+                <input type="text" name="correoU" id="" value="{{user.correo}}">
+                <br>
+                <label for="">Contraseña</label>
+                <input type="text" name="contrasenaU" id="" value="{{user.contrasena}}">
+                <br>
+                <input type="submit" value="Actualizar Usuario">
+            </form>
+            <a href="/usuarios">Regresar</a>
+    {%endblock%}
