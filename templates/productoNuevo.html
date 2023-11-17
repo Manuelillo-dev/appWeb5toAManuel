@@ -1,31 +1,75 @@
-{%extends 'base.html'%}
-{%block title%}
-    Producto nuevo</title>
-{%endblock%}
-{%block content%}
-    <h1>Registrando un producto nuevo</h1>
-    <form action="/guardarProd" method="post"  enctype="multipart/form-data">
-        <label for="">nombre</label>
-        <input type="text" name="nombreP" id="" class="form-control">
-        <br>
-        <label for="">precio</label>
-        <input type="number" name="precioP" id="" class="form-control">
-        <br>
-        <label for="">descripcion</label>
-        <input type="text" name="descripcionP" id="" class="form-control">
-        <br>
-        <label for="">foto</label>
-        <input type="file" name="foto" id="" class="form-control">
-        <br>
-        selecciona una categoria    
-        <select name="categoria" id="" class="form-control">
-            {%for cat in cats%}
-                <option value="{{cat.idCategoria}}"> {{cat.nombre}}</option>
-            {%endfor%}
-           
-        </select>
-        <br>
-        <input type="submit" value="Guardar Producto">
-    </form>
-    <a href="/productos">regresar</a>
-{%endblock%}
+{% extends 'base.html' %}
+
+{% block title %}
+    Producto nuevo
+{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="text-center">
+            <h1>Registrando un producto nuevo</h1>
+        </div>
+        <form action="/guardarProd" method="post" enctype="multipart/form-data" class="mt-4">
+            <div class="form-group">
+                <label for="nombreP">Nombre</label>
+                <input type="text" name="nombreP" id="nombreP" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="precioP">Precio</label>
+                <input type="number" name="precioP" id="precioP" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="descripcionP">Descripción</label>
+                <input type="text" name="descripcionP" id="descripcionP" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="foto">Foto</label>
+                <div class="custom-file">
+                    <input type="file" name="foto" id="foto" class="custom-file-input" onchange="updateFileName()">
+                    <label class="custom-file-label" for="foto" id="fileNameLabel">Selecciona un archivo</label>
+                    <span id="fileIcon" style="display: none;">📷</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="categoria">Selecciona la Categoría</label>
+                <select name="categoria" id="categoria" class="form-control">
+                    {% for cat in cats %}
+                        <option value="{{ cat.idCategoria }}"> {{ cat.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar Producto</button>
+        </form>
+        <a href="/productos" class="btn btn-secondary mt-3">Regresar</a>
+    </div>
+
+    <script>
+        // Efecto al interactuar con el mouse
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseover', function () {
+                    this.classList.add('btn-outline-dark');
+                });
+                button.addEventListener('mouseout', function () {
+                    this.classList.remove('btn-outline-dark');
+                });
+            });
+        });
+
+        // Función para actualizar el nombre del archivo seleccionado y mostrar el icono
+        function updateFileName() {
+            const input = document.getElementById('foto');
+            const fileNameLabel = document.getElementById('fileNameLabel');
+            const fileIcon = document.getElementById('fileIcon');
+
+            if (input.files.length > 0) {
+                fileNameLabel.textContent = input.files[0].name;
+                fileIcon.style.display = 'inline';
+            } else {
+                fileNameLabel.textContent = 'Selecciona un archivo';
+                fileIcon.style.display = 'none';
+            }
+        }
+    </script>
+{% endblock %}

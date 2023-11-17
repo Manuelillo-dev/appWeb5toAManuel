@@ -1,9 +1,63 @@
-{% extends 'bootstrap/base.html'%}
+{% extends 'bootstrap/base.html' %}
+
+{% block title %}
+    {% block titulo %}
+ 
+    {% endblock %}
+{% endblock %}
+
+{% block styles %}
+    {{ super() }}
+    <!-- BOOTSTRAP CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+    <style>
+        body {
+            /* Fondo que cambia de colores utilizando clases de Bootstrap */
+            animation: changeColor 10s infinite;
+        }
+
+        @keyframes changeColor {
+            0% {
+                background-color: #add8e6; /* Azul claro */
+            }
+            25% {
+                background-color: #98fb98; /* Verde claro */
+            }
+            50% {
+                background-color: #ffd700; /* Amarillo */
+            }
+            75% {
+                background-color: #ffa07a; /* Salmón claro */
+            }
+            100% {
+                background-color: #add8e6; /* Vuelve a azul claro */
+            }
+        }
+
+        .img-circle:hover {
+            transform: scale(1.1); /* Aumenta el tamaño al acercar el cursor */
+            transition: transform 0.3s ease-in-out; /* Efecto de transición suave */
+        }
+    </style>
+{% endblock %}
 
 {% block navbar %}
-    {%include 'menu.html' %}
-    
+    {% include 'menu.html' %}
     <center>
-    <img height="150px" src="{{url_for('static', filename='img/gaming.jpg')}}" alt="aqui va una imagen" class="img-circle">
-    <center>
-{%endblock%}
+        <img height="150px" src="{{ url_for('static', filename='img/gaming.jpg') }}" alt="aqui va una imagen"
+            class="img-circle">
+    </center>
+{% endblock %}
+
+{% block content %}
+
+{% endblock %}
+
+{% block footer %}
+    {% if current_user.is_authenticated %}
+        <p><a href="/cerrarSesion">Cerrar Sesion</a></p>
+    {% endif %}
+{% endblock %}
+

@@ -1,22 +1,47 @@
-{%extends 'base.html'%}
-    
-    {%block title%}
-        Eliminar Producto
-    {%endblock%}
+{% extends 'base.html' %}
 
-    {%block content%}
-        <h1>Eliminando Producto </h1>
-            <form action="/eliminarProd/{{prod.idProd}}" method="post" >
-                <label for="">Nombre</label>
-                <input type="text" name="nombreP" id="" value="{{prod.nombre}}" readonly>
-                <br>
-                <label for="">Precio</label>
-                <input type="number" name="precioP" id="" value="{{prod.precio}}" readonly>
-                <br>
-                <label for="">Descripcion</label>
-                <input type="text" name="descripcionP" id="" value="{{prod.descripcion}}" readonly>
-                <br>
-                <input type="submit" value="Eliminar Producto">
-            </form>
-            <a href="/productos">Regresar</a>
-    {%endblock%}
+{% block title %}
+    Eliminar Producto
+{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="text-center">
+            <h1>Eliminando Producto</h1>
+        </div>
+        <div class="text-center mt-4">
+            <img src="/consultarImgProd/{{prod.idProd}}" alt="{{prod.nombre}}" class="img-fluid" style="max-width: 300px;">
+        </div>
+        <form action="/eliminarProd/{{prod.idProd}}" method="post" class="mt-4">
+            <div class="form-group">
+                <label for="nombreP">Nombre</label>
+                <input type="text" name="nombreP" id="nombreP" value="{{prod.nombre}}" readonly class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="precioP">Precio</label>
+                <input type="number" name="precioP" id="precioP" value="{{prod.precio}}" readonly class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="descripcionP">Descripción</label>
+                <input type="text" name="descripcionP" id="descripcionP" value="{{prod.descripcion}}" readonly class="form-control">
+            </div>
+            <button type="submit" class="btn btn-danger">Eliminar Producto</button>
+        </form>
+        <a href="/productos" class="btn btn-secondary mt-3">Regresar</a>
+    </div>
+
+    <script>
+        // Efecto al interactuar con el mouse
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseover', function () {
+                    this.classList.add('btn-outline-dark');
+                });
+                button.addEventListener('mouseout', function () {
+                    this.classList.remove('btn-outline-dark');
+                });
+            });
+        });
+    </script>
+{% endblock %}

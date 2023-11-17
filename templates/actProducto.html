@@ -1,23 +1,72 @@
-{%extends 'base.html'%}  
-    {%block title%}
-        Actualizar Producto
-    {%endblock%}
-    {%block content%}
-        <h1>Actualizando Producto </h1>
-            <form action="/actualizarProd/{{prod.idProd}}" method="post" >
-                <label for="">Nombre</label>
-                <input type="text" name="nombreP" id="" value="{{prod.nombre}}">
-                <br>
-                <label for="">Precio</label>
-                <input type="number" name="precioP" id="" value="{{prod.precio}}">
-                <br>
-                <label for="">Descripcion</label>
-                <input type="text" name="descripcionP" id="" value="{{prod.descripcion}}">
-                <br>
-                <label for="">Foto</label>
-                <input type="file" name="foto" id="{{prod.foto}}">
-                <br>
-                <input type="submit" value="Actualizar Producto">
-            </form>
-            <a href="/productos">Regresar</a>
-    {%endblock%}
+{% extends 'base.html' %}
+
+{% block title %}
+    Actualizar Producto
+{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="text-center">
+            <h1>Actualizando Producto</h1>
+        </div>
+        <div class="text-center mt-4">
+            <img src="/consultarImgProd/{{prod.idProd}}" alt="{{prod.nombre}}" class="img-fluid" style="max-width: 300px;">
+        </div>
+        <form action="/actualizarProd/{{prod.idProd}}" method="post" enctype="multipart/form-data" class="mt-4">
+            <div class="form-group">
+                <label for="txtNomP">Nombre del producto</label>
+                <input type="text" name="txtNomP" id="txtNomP" value="{{prod.nombre}}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="txtPrecioP">Precio</label>
+                <input type="number" name="txtPrecioP" id="txtPrecioP" value="{{prod.precio}}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="txtDescripP">Descripción</label>
+                <input type="text" name="txtDescripP" id="txtDescripP" value="{{prod.descripcion}}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="foto">Foto</label>
+                <input type="file" name="foto" id="foto" class="form-control-file" onchange="updateFileIcon()">
+                <span id="fileIcon" style="display: none;">📷</span>
+            </div>
+            <div class="form-group">
+                <label for="categoria">Selecciona la Categoría</label>
+                <select name="categoria" id="categoria" class="form-control">
+                    {% for cat in cats %}
+                        <option value="{{ cat.idCategoria }}">{{ cat.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Actualizar Producto</button>
+        </form>
+        <a href="/productos" class="btn btn-secondary mt-3">Regresar</a>
+    </div>
+
+    <script>
+        // Efecto al interactuar con el mouse
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseover', function () {
+                    this.classList.add('btn-outline-dark');
+                });
+                button.addEventListener('mouseout', function () {
+                    this.classList.remove('btn-outline-dark');
+                });
+            });
+        });
+
+        // Función para actualizar el icono cuando se selecciona un archivo
+        function updateFileIcon() {
+            const input = document.getElementById('foto');
+            const fileIcon = document.getElementById('fileIcon');
+
+            if (input.files.length > 0) {
+                fileIcon.style.display = 'inline';
+            } else {
+                fileIcon.style.display = 'none';
+            }
+        }
+    </script>
+{% endblock %}

@@ -1,22 +1,47 @@
-{%extends 'base.html'%}
-    
-    {%block title%}
-        Eliminar Usuario
-    {%endblock%}
+{% extends 'base.html' %}
 
-    {%block content%}
-        <h1>Eliminando Usuario </h1>
-            <form action="/eliminarUser/{{user.idUsuario}}" method="post" >
-                <label for="">Nombre</label>
-                <input type="text" name="nombreU" id="" value="{{user.nombre}}" readonly>
-                <br>
-                <label for="">Correo</label>
-                <input type="text" name="correoU" id="" value="{{user.correo}}" readonly>
-                <br>
-                <label for="">Descripcion</label>
-                <input type="text" name="contrasenaU" id="" value="{{user.contrasena}}" readonly>
-                <br>
-                <input type="submit" value="Eliminar Usuario">
-            </form>
-            <a href="/usuarios">Regresar</a>
-    {%endblock%}
+{% block title %}
+    Eliminar Usuario
+{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="text-center">
+            <h1>Eliminando Usuario</h1>
+        </div>
+        <form action="/eliminarUser/{{ user.idUsuario }}" method="post" class="mt-4">
+            <div class="form-group">
+                <label for="nombreU">Nombre</label>
+                <input type="text" name="nombreU" id="nombreU" value="{{ user.nombre }}" readonly class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="correoU">Correo</label>
+                <input type="text" name="correoU" id="correoU" value="{{ user.correo }}" readonly class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="contrasenaU">Contraseña</label>
+                <input type="text" name="contrasenaU" id="contrasenaU" value="{{ user.contrasena }}" readonly class="form-control">
+            </div>
+            <button type="submit" class="btn btn-danger btn-lg" onmouseover="buttonHover(this)" onmouseout="buttonHoverOut(this)">Eliminar Usuario</button>
+        </form>
+        <a href="/usuarios" class="btn btn-secondary btn-lg mt-3">Regresar</a>
+    </div>
+
+    <style>
+        /* Estilo para justificar el contenido */
+        form {
+            text-align: justify;
+        }
+    </style>
+
+    <script>
+        // Efecto al interactuar con el mouse en botones
+        function buttonHover(element) {
+            element.classList.add('btn-outline-dark');
+        }
+
+        function buttonHoverOut(element) {
+            element.classList.remove('btn-outline-dark');
+        }
+    </script>
+{% endblock %}

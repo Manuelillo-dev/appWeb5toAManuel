@@ -1,23 +1,40 @@
-{%extends 'base.html'%}
-    
-    {%block title%}
-        Actualizar Usuario
-    {%endblock%}
+{% extends 'base.html' %}
 
+{% block title %}
+    Actualizar Usuario
+{% endblock %}
 
-    {%block content%}
-        <h1>Actualizando Usuario </h1>
-            <form action="/actualizarUser/{{user.idUsuario}}" method="post" >
-                <label for="">Nombre</label>
-                <input type="text" name="nombreU" id="" value="{{user.nombre}}">
-                <br>
-                <label for="">Correo</label>
-                <input type="text" name="correoU" id="" value="{{user.correo}}">
-                <br>
-                <label for="">Contraseña</label>
-                <input type="text" name="contrasenaU" id="" value="{{user.contrasena}}">
-                <br>
-                <input type="submit" value="Actualizar Usuario">
-            </form>
-            <a href="/usuarios">Regresar</a>
-    {%endblock%}
+{% block content %}
+    <div class="container mt-4">
+        <div class="text-center">
+            <h1>Actualizando el Usuario</h1>
+        </div>
+        <form action="/actualizarUser/{{ user.idUsuario }}" method="post" class="mt-4">
+            <div class="form-group">
+                <label for="txtNomU">Nombre del Usuario</label>
+                <input type="text" name="txtNomU" id="txtNomU" value="{{ user.nombre }}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="txtCorrU">Correo</label>
+                <input type="text" name="txtCorrU" id="txtCorrU" value="{{ user.correo }}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="txtContU">Contraseña</label>
+                <input type="text" name="txtContU" id="txtContU" value="{{ user.contrasena }}" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" onmouseover="buttonHover(this)" onmouseout="buttonHoverOut(this)">Actualizar Usuario</button>
+        </form>
+        <a href="/usuarios" class="btn btn-secondary btn-lg mt-3">Regresar</a>
+    </div>
+
+    <script>
+        // Efecto al interactuar con el mouse en botones
+        function buttonHover(element) {
+            element.classList.add('btn-outline-dark');
+        }
+
+        function buttonHoverOut(element) {
+            element.classList.remove('btn-outline-dark');
+        }
+    </script>
+{% endblock %}

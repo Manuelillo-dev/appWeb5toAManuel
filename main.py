@@ -1,11 +1,13 @@
 from flask import Flask, redirect, render_template, request, session, url_for 
 from modelo.Dao import Categoria, Producto, Usuario, db #junto al paso 7
 
+# Importación de Bootstrap
+from flask_bootstrap import Bootstrap
+
 #Gestion de Usuarios
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from datetime import timedelta
-#Bootstrap
-from flask_bootstrap import Bootstrap
+
 app=Flask(__name__)# crear el objeto instancia para acceder a la aplicacion de de flask
 
 #Start Bootstrap
@@ -121,16 +123,24 @@ def detalleProd(idProd):
 @app.route('/actualizarProd/<int:idProd>', methods=['post','get'])
 @login_required
 def actProd(idProd):
-    prodMod=Producto()
+    cat = Categoria()
+    cats = cat.consultaGeneral()
+    prodM = Producto()
     if request.method=='POST':
-        prodMod.idProd=idProd
-        prodMod.nombre=request.form['nombreP']
-        prodMod.precio=request.form['precioP']
-        prodMod.descripcion=request.form['descripcionP']
-        prodMod.actualizar()
+        nom=request.form['txtNomP']
+        precio=request.form['txtPrecioP']
+        desc=request.form['txtDescripP']
+        categoria = request.form['categoria']
+        prodM.idProd = idProd
+        prodM.nombre = nom
+        prodM.precio = precio
+        prodM.descripcion = desc
+        prodM.foto = request.files['foto'].stream.read()
+        prodM.idCategoria = categoria
+        prodM.actualizar()
         return redirect(url_for('mostrarProductos'))
-    prodMod=prodMod.consultaIndividual(idProd)
-    return render_template('actProducto.html', prod=prodMod)
+    prodM = prodM.consultaIndividual(idProd)
+    return render_template('actProducto.html', prod=prodM, cats = cats)
 
 @app.route('/eliminarProd/<int:idProd>', methods=['post','get'])
 @login_required
@@ -179,16 +189,19 @@ def mostrarUsuarios():
 
 @app.route('/actualizarUser/<int:idUser>', methods=['post','get'])
 def actUser(idUser):
-    userMod=Usuario()
+    userM = Usuario()
     if request.method=='POST':
-        userMod.idUsuario=idUser
-        userMod.nombre=request.form['nombreU']
-        userMod.correo=request.form['correoU']
-        userMod.contrasena=request.form['contrasenaU']
-        userMod.actualizar()
+        nombre=request.form['txtNomU']
+        correo=request.form['txtCorrU']
+        contrasena=request.form['txtContU']
+        userM.idUsuario = idUser
+        userM.nombre = nombre
+        userM.correo = correo
+        userM.contrasena = contrasena
+        userM.actualizar()
         return redirect(url_for('mostrarUsuarios'))
-    userMod=userMod.consultaIndividual(idUser)
-    return render_template('actUser.html', user=userMod)
+    userM = userM.consultaIndividual(idUser)
+    return render_template('actUser.html', user=userM)
 
 @app.route('/eliminarUser/<int:idUser>', methods=['post','get'])
 def elimUser(idUser):
@@ -198,6 +211,15 @@ def elimUser(idUser):
         userE.eliminar()
         return redirect(url_for('mostrarUsuarios'))
     return render_template('elimUsuario.html', user=userE)
+
+#hacer usuarios ADMIN
+@app.route('/hacerAdmin/<int:idUser>')
+def hacerAdmin(idUser):
+    user = Usuario()
+    user = user.consultaIndividual(idUser)
+    user.tipo = 'Admin'
+    user.actualizar()
+    return redirect(url_for('mostrarUsuarios'))
 
 #------------imagen insertar---------------------------------- 
 
