@@ -1,23 +1,49 @@
-{%extends 'base.html'%}
+{% extends 'base.html' %}
 
-{%block title%}
+{% block title %}
     Autenticacion
-{%endblock%}
+{% endblock %}
 
-{%block content%}
-<center>
-    <h1>Inicio de sesion</h1>
-    <form action="/login" method="post">
-        <label for="">Correo electronico</label>
-        <input type="email" name="correo" id="">
-        <br>
-        <label for="">Contraseña</label>
-        <input type="password" name="contrasena" id="">
-        <p>{{msg}}</k;p>
-        <br>
-        <input type="submit" value="Iniciar Sesion">
-        <a href="/registrarme"> Registrarme</a>
-    </form>
-    {{msg}}
-</center>
-{%endblock%}
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <br>
+                <h1 class="display-4">Inicio de Sesión</h1>
+                <br>
+                <form action="/login" method="post">
+                    <div class="form-group">
+                        <label for="correo">Correo Electrónico</label>
+                        <input type="email" class="form-control" name="correo" id="correo">
+                    </div>
+                    <div class="form-group">
+                        <label for="contrasena">Contraseña</label>
+                        <input type="password" class="form-control" name="contrasena" id="contrasena">
+                    </div>
+                    <p>{{ msg }}</p>
+                    <div class="form-group">
+                        <input type="submit" class="btn btn-primary btn-lg" value="Iniciar Sesión">
+                        <a href="/registrarme" class="btn btn-secondary btn-lg">Registrarme</a>
+                    </div>
+                </form>
+                {{ msg }}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Añadir clase al botón para agrandarlo al hover
+        document.addEventListener('DOMContentLoaded', function () {
+            const btnIniciarSesion = document.querySelector('.btn-primary');
+
+            btnIniciarSesion.addEventListener('mouseover', function () {
+                btnIniciarSesion.classList.add('btn-lg');
+            });
+
+            btnIniciarSesion.addEventListener('mouseout', function () {
+                btnIniciarSesion.classList.remove('btn-lg');
+            });
+        });
+    </script>
+{% endblock %}
+

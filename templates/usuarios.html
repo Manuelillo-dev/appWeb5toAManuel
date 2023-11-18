@@ -1,35 +1,63 @@
 {% extends "base.html" %}
-{%block titutlo%}
+
+{% block title %}
     Usuarios
-{%endblock%}
+{% endblock %}
 
-{%block content%}
+{% block content %}
+    <div class="container mt-4">
+        <div class="text-center">
+            <h1>Listado de Usuarios</h1>
+        </div>
+        <table class="table table-bordered table-hover mt-4">
+            <thead class="thead-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Tipo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody style="background-color: white; color: black;">
+                {% for u in users %}
+                    <tr>
+                        <td>{{ u.idUsuario }}</td>
+                        <td>{{ u.nombre }}</td>
+                        <td>{{ u.correo }}</td>
+                        <td>{{ u.tipo }}</td>
+                        <td>
+                            <a href="/actualizarUser/{{ u.idUsuario }}" class="btn btn-warning btn-sm"
+                                onmouseover="buttonHover(this)" onmouseout="buttonHoverOut(this)">Actualizar</a>
+                            <a href="/eliminarUser/{{ u.idUsuario }}" class="btn btn-danger btn-sm"
+                                onmouseover="buttonHover(this)" onmouseout="buttonHoverOut(this)">Eliminar</a>
+                            {% if u.tipo != 'Admin' %}
+                                <a href="/hacerAdmin/{{ u.idUsuario }}" class="btn btn-success btn-sm"
+                                    onmouseover="buttonHover(this)" onmouseout="buttonHoverOut(this)">Hacer Administrador</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-    <h1>Listado de Usuarios</h1>
-    <table>
-        <tr>
-            <th>Nombre</th>
-            <th>correo</th>
-            <th>Tipo</th>
-        </tr>
-        {%for u in users%}
-        <tr>
-            <td>{{u.nombre}}</td>
-            <td>{{u.correo}}</td>
-            <td>{{u.tipo}}</td>
+        <ul class="list-unstyled">
+            <br>
+            <li><a href="/regUsuario" class="btn btn-primary">Registrar un nuevo usuario</a></li>
+            <br>
+            <li><a href="/menuGral" class="btn btn-secondary">Regresar</a></li>
+            <br>
+        </ul>
+    </div>
 
-            <td><a href="/editarUsuario/{{u.idUsuario}}">editar</a></td>
-            <td><a href="/eliminarUsuario/{{u.idUsuario}}">eliminar</a></td>
-            {%if u.tipo != 'Vendedor'%}
-                <td><a href="/hacerAdmin/{{u.idUsuario}}">Usuarios</a></td>
-            {%endif%}
-        </tr>
-        {%endfor%}
-            
-        
-    </table>
-    
-    <li><a href="/regUsuario">Registrar un nuevo usuario</a></li>
+    <script>
+        // Efecto al interactuar con el mouse en botones
+        function buttonHover(element) {
+            element.classList.add('btn-outline-dark');
+        }
 
-    <li><a href="/menuGral">Regresar</a></li>
-{%endblock%}
+        function buttonHoverOut(element) {
+            element.classList.remove('btn-outline-dark');
+        }
+    </script>
+{% endblock %}

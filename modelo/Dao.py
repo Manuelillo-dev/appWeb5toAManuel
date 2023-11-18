@@ -48,12 +48,20 @@ class Usuario(UserMixin, db.Model):
     contrasena=Column(String)
     tipo=Column(String)
 
+#Consultas a bases de datos 
     def consultaGeneral(self):
         return self.query.all()
 
     def consultaIndividual(self, id):
         return Usuario.query.get(id)
+    
+    def validar(self, email, contra):
+        user=Usuario.query.filter(Usuario.correo==email).first()
+        if user != None and user.contrasena==contra:
+            return user
+        return None 
 
+#Editar usuarios
     def agregar(self):
         db.session.add(self)
         db.session.commit()
@@ -66,11 +74,7 @@ class Usuario(UserMixin, db.Model):
         db.session.delete(self)
         db.session.commit()
 
-    def validar(self, email, contra):
-        user=Usuario.query.filter(Usuario.correo==email).first()
-        if user != None and user.contrasena==contra:
-            return user
-        return None  
+     
     
     #Metodos para perfilamiento
     def is_authenticated(self):

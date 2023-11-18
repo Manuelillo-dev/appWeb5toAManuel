@@ -1,16 +1,52 @@
-{%extends 'base.html'%}
+{% extends 'base.html' %}
 
-{%block title%}
+{% block title %}
     MENU PRINCIPAL
-{%endblock%}
+{% endblock %}
 
-{%block content%}
-    <h1>Bienvenido a la tienda en linea</h1>
-    <ul>
-        <li><a href="/productos">PRODUCTOS</a></li>
-        {%if current_user.is_authenticated and current_user.tipo == 'Vendedor'%}
-        <li><a href="/usuarios">USUARIOS</a></li>
-        {%endif%}
-    </ul>
-    <a href="/cerrarSesion">Cerrar Sesion</a>
-{%endblock%}
+{% block content %}
+    <div class="container text-center">
+        <br>
+        <h1 class="display-4">Bienvenido a la tienda en línea</h1>
+        <br>
+        <ul class="list-unstyled">
+            <li>
+                <br>
+                <a href="/productos" class="btn btn-primary btn-lg" onmouseover="hoverButton(this)"
+                    onmouseout="unhoverButton(this)">PRODUCTOS</a>
+                <br>
+                <br>
+            </li>
+            {% if current_user.is_authenticated and current_user.tipo == 'Admin' %}
+            <li>
+                <a href="/usuarios" class="btn btn-success btn-lg" onmouseover="hoverButton(this)"
+                    onmouseout="unhoverButton(this)">USUARIOS</a>
+            </li>
+            <br>
+            <br>
+            {% endif %}
+            <li>
+                <a href="/cerrarSesion" class="btn btn-info">Cerrar Sesión</a>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        function hoverButton(button) {
+            button.style.backgroundColor = getRandomColor();
+        }
+
+        function unhoverButton(button) {
+            button.style.backgroundColor = '';
+        }
+
+        function getRandomColor() {
+            var letters = '0123456789ABCDEF';
+            var color = '#';
+            for (var i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+    </script>
+{% endblock %}

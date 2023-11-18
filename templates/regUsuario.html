@@ -1,34 +1,30 @@
 {%extends 'base.html'%}
-
 {%block title%}
-    Registrar Usuario
+    Registrar Usuario Nuevo
 {%endblock%}
-
 {%block content%}
-    <h1>Registrando Usuario Nuevo</h1>
+    <h1>Formulario de registro de usuario</h1>
     <form action="/registrarme" method="post">
         <label for="">Nombre</label>
-        <input type="text" name="nombre" id="" class="form-control">
+        <input type="text" name="nombre" id=""class="form-control">
         <br>
-        <label for="">Correo Electronico</label>
-        <input type="email" name="correo" id="" class="form-control">
+        <label for="">Correo</label>
+        <input type="email" name="correo" id=""class="form-control">
         <br>
         <label for="">Contraseña</label>
-        <input type="password" name="contrasena" id="" class="form-control">
+        <input type="contrasena" name="contrasena" id=""class="form-control">
         <br>
         <label for="">Tipo de Usuario</label>
         <select name="tipo" id="">
-            
-            
+            {% if current_user.is_authenticated and current_user.tipo == 'Admin' %}
+                <option value="Admin">Administrador</option>
+            {% endif %}
+            <option value="Gerente">Gerente</option>
             <option value="Vendedor">Vendedor</option>
             <option value="Comprador">Comprador</option>
-            
         </select>
-
         <br>
-        <input type="submit" value="Registrarme">
-
-        <a href="/login"> Regresar</a>
+        <input type="submit" value="Registrar Usuario Nuevo">
     </form>
-    {{msg}}
+    <a href="/login">Regresar</a>
 {%endblock%}
