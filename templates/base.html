@@ -40,17 +40,38 @@
                 background-color: #add8e6; /* Vuelve a azul claro */
             }
         }
+            /* Agrega un fondo de navegación */
+            nav {
+                background-color: #333; /* Color de fondo para la barra de navegación */
+                padding: 10px; /* Espaciado interno para que se vea mejor */
+            }
 
-        .img-circle:hover {
-            transform: scale(1.1); /* Aumenta el tamaño al acercar el cursor */
-            transition: transform 0.3s ease-in-out; /* Efecto de transición suave */
-        }
+            /* Cambia el color del texto en la barra de navegación */
+            nav a {
+                color: white;
+            }
+
+            /* Cambia el color del texto en la barra de navegación al pasar el ratón por encima */
+            nav a:hover {
+                color: #ffd700; /* Cambia al color amarillo al pasar el ratón por encima */
+            }
+
+            .img-circle:hover {
+                transform: scale(1.1); /* Aumenta el tamaño al acercar el cursor */
+                transition: transform 0.3s ease-in-out; /* Efecto de transición suave */
+            }
     </style>
 {% endblock %}
 
 {% block navbar %}
     {% include 'menu.html' %}
     <center>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
         <img height="150px" src="{{ url_for('static', filename='img/gaming.jpg') }}" alt="aqui va una imagen"
             class="img-circle">
     </center>
