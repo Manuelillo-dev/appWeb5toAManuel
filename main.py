@@ -15,7 +15,7 @@ Bootstrap(app)
 
 #BD
 #4
-app.config['SQLALCHEMY_DATABASE_URI']='mysql+pymysql://root:root@localhost/tienda_5toa_2023'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:manuel123@localhost/tienda_5toa_2023'
 #5
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS']=False
 
